@@ -1,14 +1,16 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 import sympy as sp
+import os
 
-app = Flask(__name__, static_url_path='/static')
+app = Flask(__name__)
 
-# Rutas para tus páginas
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 @app.route('/')
-def home():
- return render_template('index.html')
+def index():
+    return send_from_directory(BASE_DIR, 'index.html')
 
-@app.route('/pages/tecnicas')
+@app.route('/tecnicas')
 def tecnicas():
     return render_template('pages/tecnicas.html')
 
@@ -33,7 +35,18 @@ def volumen():
 @app.route("/impropias")
 def impropias():
     return render_template("pages/impropias.html")
-    
+
+@app.route("/area")
+def area():
+    return render_template("pages/area.html")
+
+@app.route("/trigonometricas")
+def trigonometricas():
+    return render_template("pages/trigonometricas.html")
+
+@app.route("/parciales")
+def parciales():
+    return render_template("pages/parciales.html")
 
 
 # --------------------------
@@ -117,7 +130,5 @@ def integral_indefinida():
     except Exception as e:
         return jsonify({"error": str(e)})
     
-if __name__ == "__main__":
-    import os
-    port = int(os.environ.get('PORT', 5000))
-    app.run(host='0.0.0.0', port=port, debug=False)
+if __name__ == '__main__':
+    app.run(debug=True)

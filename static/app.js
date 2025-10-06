@@ -5,19 +5,21 @@ if (searchInput) {
     if (e.key === "Enter") {
       const query = this.value.toLowerCase();
       if (query.includes("impropia")) {
-        window.location.href = "pages/impropias.html";
+        window.location.href = "templates/pages/impropias.html";
       } else if (query.includes("tecnicas")) {
-        window.location.href = "pages/tecnicas.html";
-      } else if (query.includes("partes")) {
+        window.location.href = "templates/pages/tecnicas.html";
+      }else if (query.includes("home")) {
+        window.location.href = "index.html";
+      }else if (query.includes("templates/partes")) {
         window.location.href = "pages/partes.html";
       } else if (query.includes("sustituc")) {
-        window.location.href = "pages/sustitucion.html";  // ojo: revisa que coincida el nombre real
+        window.location.href = "templates/pages/sustitucion.html";  // ojo: revisa que coincida el nombre real
       } else if (query.includes("fracciones")) {
         window.location.href = "pages/parciales.html";    // ojo: revisa que coincida el nombre real
       } else if (query.includes("área") || query.includes("area")) {
-        window.location.href = "pages/area.html";
+        window.location.href = "templates/pages/area.html";
       } else if (query.includes("volumen")) {
-        window.location.href = "pages/volumen.html";
+        window.location.href = "templates/pages/volumen.html";
       } else {
         window.location.href = "#temas"; // por defecto lo manda al índice
       }
